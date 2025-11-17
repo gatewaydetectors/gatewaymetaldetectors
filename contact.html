@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Gateway Metal Detectors</title>
+  <meta name="description" content="Contact Gateway Metal Detectors for demos, sales and repairs."/>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">GM</div>
+        <div>
+          <h1>Gateway Metal Detectors</h1>
+          <div class="small">Contact & Bookings</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">In-Stock</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="cta" href="index.html">Home</a>
+    </header>
+
+    <main>
+      <section class="panel" style="margin-bottom:18px">
+        <h2 style="margin-top:0">Get in touch / Request a demo</h2>
+        <p class="small">Call, email, or use the contact form below. For repairs, request an RMA number first via email.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 320px; gap:18px; margin-top:12px">
+          <div>
+            <form id="contactForm" action="<!-- REPLACE_WITH_FORMSPREE_OR_YOUR_ENDPOINT -->" method="post" onsubmit="return handleForm(event)">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your full name">
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com">
+
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 (416) 555-1234">
+
+              <label for="message">Message / Request</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Which detector or service would you like?"></textarea>
+
+              <button class="cta" type="submit" style="margin-top:6px">Send Request</button>
+              <div id="formMsg" style="margin-top:8px;color:var(--muted);font-size:13px"></div>
+            </form>
+          </div>
+
+          <aside class="panel">
+            <h4 style="margin-top:0">Contact Info</h4>
+            <div class="small">
+              Phone: <a href="tel:+14165551234" style="color:inherit;text-decoration:underline">+1 (416) 555-1234</a><br>
+              Email: <a href="mailto:info@gatewaymetaldetectors.com" style="color:inherit;text-decoration:underline">info@gatewaymetaldetectors.com</a><br>
+              Hours: Mon–Sat, 9am–5pm
+            </div>
+
+            <div style="margin-top:12px">
+              <h4 style="margin-bottom:6px">Visit / Demo</h4>
+              <div class="small">Mobile demos available by appointment across Southern Ontario. We also host demo days — ask for next available date.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer">© <span id="year"></span> Gateway Metal Detectors — Contact</div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleForm(e){
+      e.preventDefault();
+      const msg = document.getElementById('formMsg');
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const endpoint = document.querySelector('form').getAttribute('action').trim();
+      if(!endpoint || endpoint.includes('REPLACE_WITH')){
+        // fallback: open mail client
+        const subject = encodeURIComponent('Demo/Contact request from ' + name);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`);
+        window.location.href = `mailto:info@gatewaymetaldetectors.com?subject=${subject}&body=${body}`;
+        msg.textContent = "Opening your mail client... or copy the info into an email to info@gatewaymetaldetectors.com";
+        return false;
+      } else {
+        msg.textContent = "Sending…";
+        fetch(endpoint, {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({name,email,phone,message})
+        }).then(r=>{
+          msg.textContent = "Message sent — we'll reply shortly.";
+        }).catch(err=>{
+          msg.textContent = "Failed to send. Please email info@gatewaymetaldetectors.com";
+          console.error(err);
+        });
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>

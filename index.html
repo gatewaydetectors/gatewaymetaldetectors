@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gateway Metal Detectors — Home</title>
+  <meta name="description" content="Gateway Metal Detectors — Sales, demos, repairs across Southern Ontario."/>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">GM</div>
+        <div>
+          <h1>Gateway Metal Detectors</h1>
+          <div class="small">Sales • Demos • Repairs — Southern Ontario</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">In-Stock</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="cta" href="contact.html">Book a Demo</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="panel">
+          <h2>Discover the right metal detector for your next find</h2>
+          <p>Family run. Local demos. Repairs and parts. Beginner-friendly recommendations and pro gear for serious relic hunters.</p>
+          <div class="row" style="margin-top:12px">
+            <a class="cta" href="products.html">Browse In-Stock</a>
+            <a style="margin-left:8px;color:var(--muted)" href="services.html">Repairs & Calibration</a>
+          </div>
+
+          <div style="margin-top:18px">
+            <h3 style="margin:0 0 8px 0">Why pick Gateway?</h3>
+            <ul style="color:var(--muted); margin:0 0 0 18px;">
+              <li>In-person demos in Southern Ontario</li>
+              <li>New & used detectors, honest pricing</li>
+              <li>Full repair & calibration service</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <h3 style="margin-top:0">Interactive 3D Model</h3>
+          <div class="small">Rotate, zoom, and inspect the detector. (Embedded via Sketchfab.)</div>
+          <div class="modelWrap" style="margin-top:12px">
+            <!-- Sketchfab embed (interactive). Model ID taken from your link. -->
+            <iframe title="Garrett Gold Hunter - interactive 3D" src="https://sketchfab.com/models/dd251aa721fc4b9bae1d67e16be3f169/embed" frameborder="0" allow="autoplay; fullscreen; vr" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">
+            Tip: Click & drag to rotate. Use mouse wheel to zoom.
+          </div>
+        </aside>
+      </section>
+
+      <!-- Quick featured products -->
+      <section>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px 0">
+          <h3 style="margin:0">Featured In-Stock</h3>
+          <a style="color:var(--muted);font-size:14px" href="products.html">See all in-stock →</a>
+        </div>
+
+        <div class="grid">
+          <!-- product 1 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1595433562696-3feb9f6b3c3b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="Explorer X1">
+            <h4>Explorer X1</h4>
+            <p>Lightweight beginner detector — coin, relic, and beach modes.</p>
+            <div class="price">$199 CAD</div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1523966211573-3f3d9a6d0a0a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="ProFinder 200">
+            <h4>ProFinder 200</h4>
+            <p>Advanced discrimination and depth readout — for field pros.</p>
+            <div class="price">$499 CAD</div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1496395032530-48f8b1f7c25e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="BeachMaster S">
+            <h4>BeachMaster S</h4>
+            <p>Waterproof coil and corrosion resistant electronics — ideal for shoreline detecting.</p>
+            <div class="price">$349 CAD</div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="footer">© <span id="year"></span> Gateway Metal Detectors — Southern Ontario</div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>In-Stock — Gateway Metal Detectors</title>
+  <meta name="description" content="Browse in-stock metal detectors available at Gateway Metal Detectors."/>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">GM</div>
+        <div>
+          <h1>Gateway Metal Detectors</h1>
+          <div class="small">In-Stock • Local Demos</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">In-Stock</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="cta" href="contact.html">Request Test</a>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2 style="margin-top:0">Available Now — In Stock</h2>
+        <p class="small">All items are inspected and come with a short demo and basic setup instruction.</p>
+
+        <div style="margin-top:16px" class="grid">
+          <!-- Full product card examples -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1523966211573-3f3d9a6d0a0a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="ProFinder 200">
+            <h4>ProFinder 200</h4>
+            <p>Advanced discrimination, depth readout, robust build.</p>
+            <div class="price">$499 CAD</div>
+            <div style="margin-top:10px"><a class="small" href="contact.html">Request demo / reserve</a></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1595433562696-3feb9f6b3c3b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="Explorer X1">
+            <h4>Explorer X1 — used</h4>
+            <p>Perfect for beginners. Cleaned, calibrated.</p>
+            <div class="price">$149 CAD</div>
+            <div style="margin-top:10px"><a class="small" href="contact.html">Request demo / reserve</a></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1496395032530-48f8b1f7c25e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000" alt="BeachMaster S">
+            <h4>BeachMaster S</h4>
+            <p>Waterproof coil, shore-ready.</p>
+            <div class="price">$349 CAD</div>
+            <div style="margin-top:10px"><a class="small" href="contact.html">Request demo / reserve</a></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer">© <span id="year"></span> Gateway Metal Detectors — In-Stock</div>
+  </div>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
